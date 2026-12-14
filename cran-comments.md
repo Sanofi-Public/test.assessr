@@ -502,32 +502,22 @@ and handle an empty tar file with mocked data.
 ## skipped tests on Windows
 
 * **Cause**: 
-* Could not make directory non-writable on this
-  platform; skipping. (1):
-  'test-run_covr_skip_stf.R:1489:5'
-* On CRAN (2): 'test-run_covr_skip_stf.R:222:3',
-  'test-run_covr_skip_stf.R:334:3'
-* Skipped on Windows: this test exercises
-  POSIX-specific behaviour where R_TESTS must be
-  set to '' then restored. Windows environment
-  handling (cmd.exe/PowerShell) treats empty
-  environment variables differently and cannot
-  reliably distinguish '' from prior values,
-  making the restoration semantics untestable.
-  (1): 'test-run_covr_skip_runit_nstf.R:811:3'
-* Skipped on Windows: this test exercises
-  POSIX-specific behaviour where R_TESTS must be
-  set to '' then restored. Windows environment
-  handling cannot reliably distinguish empty vs
-  unset values. (1):
-  'test-run_covr_skip_bioc_nstf.R:568:3'
-* Skipped on Windows: this test exercises the
-  POSIX-only behaviour of prepare_for_bioc_runit
-  where R_TESTS is set to '' and restored to
-  UNSET. Windows does not reliably distinguish
-  empty vs UNSET environment variables. (2):
-  'test-run_covr_skip_bioc_nstf.R:524:3',
-  'test-run_covr_skip_runit_nstf.R:774:3'
+* Could not make directory non-writable on this platform; skipping. (1):
+  test-run_covr_skip_stf.R:1973:5
+* Skipped on Windows: this test exercises POSIX-specific behaviour where
+  R_TESTS must be set to '' then restored. Windows environment handling
+  (cmd.exe/PowerShell) treats empty environment variables differently and
+  cannot reliably distinguish '' from prior values, making the restoration
+  semantics untestable. (1): test-run_covr_skip_runit_nstf.R:864:3
+* Skipped on Windows: this test exercises POSIX-specific behaviour where
+  R_TESTS must be set to '' then restored. Windows environment handling
+  cannot reliably distinguish empty vs unset values. (1):
+  test-run_covr_skip_bioc_nstf.R:568:3
+* Skipped on Windows: this test exercises the POSIX-only behaviour of
+  prepare_for_bioc_runit where R_TESTS is set to '' and restored to UNSET.
+  Windows does not reliably distinguish empty vs UNSET environment variables.
+  (2): test-run_covr_skip_bioc_nstf.R:524:3,
+  test-run_covr_skip_runit_nstf.R:827:3
 
 ## dontrun example
 
