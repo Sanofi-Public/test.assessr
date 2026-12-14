@@ -1,3 +1,14 @@
+# test.assessr 2.1.4
+
+## New Features
+
+- improve RUnit testing
+- improve data.table testing
+- process helpers with testit
+- process setup and other helpers with covr::environment_coverage
+- improve test coverage for tests base framework
+- remove deprecated functions from tests
+
 # test.assessr 2.1.3
 
 ## New Features

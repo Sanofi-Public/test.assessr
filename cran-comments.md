@@ -114,34 +114,14 @@ installing non locally
 No such file or directory: non_existent_directory
 installing mock locally
 mock is already installed
+installing fakepkg locally
+fakepkg not installed locally
+installing fakepkg locally
+Local installation issue is: Error in remotes::install_local(pkg_source_path, dependencies = TRUE, : install failed
+
 
 * **Cause**: These notes occur due to the mocks testing for
 mocked packages that are invalid and valid as well as non-existent directory. 
-
-`test.assessr:::load_dependencies_into_dev` produces this:
-
-* **NOTE message** load_dependencies_into_env                                                   Installing package into '/home/u1004798/R/x86_64-pc-linux-gnu-library/4.4'
-(as 'lib' is unspecified)
-Installing package into '/home/u1004798/R/x86_64-pc-linux-gnu-library/4.4'
-(as 'lib' is unspecified)
-Installing package into '/home/u1004798/R/x86_64-pc-linux-gnu-library/4.4'
-(as 'lib' is unspecified)
-
-* **Cause**: This note occurs due to the mocks simulating loading dependencies
-into an env that is not global. 
-
-`test.assessr:::load_dependencies_into_dev` produces this:
-
-* **NOTE message** load_dependencies_into_env                                                   Installing package into '/home/u1004798/R/x86_64-pc-linux-gnu-library/4.4'
-(as 'lib' is unspecified)
-Installing package into '/home/u1004798/R/x86_64-pc-linux-gnu-library/4.4'
-(as 'lib' is unspecified)
-Installing package into '/home/u1004798/R/x86_64-pc-linux-gnu-library/4.4'
-(as 'lib' is unspecified)
-
-* **Cause**: This note occurs due to the mocks simulating loading dependencies
-into an env that is not global. 
-
 
 `test.assessr::run_covr_modes` produces these:
 
@@ -213,15 +193,16 @@ unloading a package
 `test.assessr:::run_covr_skip_bioc_nstf` produces these:
 
 * **NOTE message** performing source test mapping for mypkg
-[BioC RUnit] preparing package before running tests...
+[RUnit] preparing package before running tests...
 identifying problem tests for mypkg
 Datasets loaded: 
 running coverage manually for mypkg
 Total Coverage for mypkg is: 0.5%
 Approx total coverage: (75.00%), counts: tested_functions=1, untested_functions=1, skipped_tests=0
+No safe roots found for orphan cleanup; skipping.
 performing source test mapping for mypkg
 performing source test mapping for mypkg
-[BioC RUnit] preparing package before running tests...
+[RUnit] preparing package before running tests...
 
 * **Cause**: These notes occur due to the mocks testing for a successful loading,
 setting up, and testing of a mock bioconductor package 
@@ -232,6 +213,7 @@ using the RUnit testing package
 * **NOTE message** data.table: MIRROR mode -> copying inst/tests/* -> tests/ to satisfy test.data.table()
 data.table: tests/main.R not found; will rely on wrapper selection.
 data.table: tests/main.R not found; will rely on wrapper selection.
+data.table: MIRROR mode -> copying inst/tests/* -> tests/ to satisfy test.data.table()
 data.table: tests/main.R not found; will rely on wrapper selection.
 loading package and datasets for data.table
 running coverage manually for data.table
@@ -239,21 +221,46 @@ Total Coverage for data.table is: 97.82%
 Approx total coverage: (97.82%), counts: tested_files=1, untested_functions=39, skipped_tests=2
 loading package and datasets for data.table
 running coverage manually for data.table
+running coverage manually for data.table
+Total Coverage for data.table is: 50.00%
+Approx total coverage: (50.00%), counts: tested_files=1, untested_functions=0, skipped_tests=0
+loading package and datasets for data.table
+running coverage manually for data.table
+Total Coverage for data.table is: 60.00%
+Approx total coverage: (60.00%), counts: tested_files=1, untested_functions=0, skipped_tests=0
+loading package and datasets for data.table
+running coverage manually for data.table
+Total Coverage for data.table is: 70.00%
+Approx total coverage: (70.00%), counts: tested_files=1, untested_functions=0, skipped_tests=0
+loading package and datasets for data.table
+running coverage manually for data.table
+Total Coverage for data.table is: NA%
+Approx total coverage: (NA%), counts: tested_files=1, untested_functions=0, skipped_tests=0
 
 * **Cause**: These notes occur due to the mocks testing for a successful loading,
 setting up, and testing of a mock data.table package 
 
 `test.assessr:::run_covr_skip_nstf` produces these:
 
-* **NOTE messages**  performing source test mapping for mockpkg
+* **NOTE messages**  
+performing source test mapping for mockpkg
+Datasets loaded: 
+Sourcing testit helpers
+running coverage manually for mockpkg
+performing source test mapping for mockpkg
 identifying problem tests for mockpkg
 loading package and datasets for mockpkg
 Loading dependencies into coverage environment for: mockpkg
-Loading Base R packages into coverage environment
-Datasets loaded: dataset1
+Error loading package or datasets for mockpkg : DESCRIPTION file not found at: /tmp/Rtmpbm7rUS/mockpkg/DESCRIPTION
+No safe roots found for orphan cleanup; skipping.
+Sourcing testit helpers
 running coverage manually for mockpkg
+No env coverage generated. Falling back to covr::package_coverage(type = 'tests').
+package_coverage() failed: '/tmp/Rtmpbm7rUS/mockpkg' does not contain a package!
+No safe roots found for orphan cleanup; skipping.
 
-* **Cause**: These notes occur due to the mocks testing for a successful loading, setting up, and manual testing of a mock package 
+* **Cause**: These notes occur due to the mocks testing for a successful loading, setting up, 
+and manual testing of a mock package with testit helpers
 
 * **NOTE messages** performing source test mapping for mockpkg
 identifying problem tests for mockpkg
@@ -264,6 +271,23 @@ Datasets loaded: dataset1
 running coverage manually for mockpkg
 
 * **Cause**: These notes occur due to the mocks testing for a successful loading, setting up, and manual testing of a mock package
+
+* **NOTE messages** identifying problem tests for mockpkg
+loading package and datasets for mockpkg
+Loading dependencies into coverage environment for: mockpkg
+Loading Base R packages into coverage environment
+Datasets loaded: dataset1
+running tinytest coverage for mockpkg
+performing source test mapping for mockpkg
+identifying problem tests for mockpkg
+loading package and datasets for mockpkg
+Loading dependencies into coverage environment for: mockpkg
+Loading Base R packages into coverage environment
+Datasets loaded: 
+running tinytest coverage for mockpkg
+
+* **Cause**: These notes occur due to the mocks testing for a successful loading, setting up, 
+and manual testing of a mock package with tinytest tests
 
 * **NOTE messages** performing source test mapping for mockpkg
 identifying problem tests for mockpkg
@@ -373,6 +397,39 @@ No safe roots found for orphan cleanup; skipping.
 setting up, and testing of a mock package with a RUnit framework and 
 75% coverage
 
+* **NOTE messages** performing source test mapping for plslike
+[RUnit] preparing package before running tests...
+identifying problem tests for plslike
+Datasets loaded: 
+running coverage manually for plslike
+Total Coverage for plslike is: 0.85%
+Approx total coverage: (85.00%), counts: tested_functions=1, untested_functions=0, skipped_tests=0
+performing source test mapping for plslike
+[RUnit] preparing package before running tests...
+identifying problem tests for plslike
+Datasets loaded: 
+running coverage manually for plslike
+Using custom runner for plslike (1 test files)
+environment_coverage produced 0%; retrying with covr::package_coverage(type = "none", code = runner)
+Total Coverage for plslike is: 0%
+Approx total coverage: (0.00%), counts: tested_functions=1, untested_functions=0, skipped_tests=0
+
+* **Cause**: These notes occur due to the mocks testing for a successful loading,
+setting up, and testing of a pls like package with a RUnit framework and 
+0% coverage
+
+* **NOTE messages** performing source test mapping for cleanrlike
+[RUnit] preparing package before running tests...
+identifying problem tests for cleanrlike
+Datasets loaded: 
+running coverage manually for cleanrlike
+Total Coverage for cleanrlike is: 0.75%
+Approx total coverage: (75.00%), counts: tested_functions=1, untested_functions=0, skipped_tests=0
+
+* **Cause**: These notes occur due to the mocks testing for a successful loading,
+setting up, and testing of a cleanr like package with a RUnit framework and 
+0% coverage
+
 `test.assessr:::run_covr_skip_stf` produces these:
 
 * **NOTE message** Setting up coverage environment for : mockpkg
@@ -447,7 +504,7 @@ and handle an empty tar file with mocked data.
 * **Cause**: 
 * Could not make directory non-writable on this
   platform; skipping. (1):
-  'test-run_covr_skip_stf.R:1346:5'
+  'test-run_covr_skip_stf.R:1489:5'
 * On CRAN (2): 'test-run_covr_skip_stf.R:222:3',
   'test-run_covr_skip_stf.R:334:3'
 * Skipped on Windows: this test exercises
